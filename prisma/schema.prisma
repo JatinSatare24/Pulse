@@ -1,6 +1,6 @@
 generator client {
   provider = "prisma-client-js"
-  output = "app/generated/prisma/client"
+  output   = "app/generated/prisma/client"
 }
 
 datasource db {
@@ -9,33 +9,42 @@ datasource db {
 }
 
 model Analytics {
-  id           Int      @id @default(autoincrement())
-  date         DateTime
-  visitors     Int
-  revenue      Float
-  bounceRate   Float
-  sessionTime  Int      // in seconds
+  id          Int      @id @default(autoincrement())
+  date        DateTime
+  visitors    Int
+  revenue     Float
+  bounceRate  Float
+  sessionTime Int // in seconds
 }
 
 model VisitorJourney {
-  id            Int      @id @default(autoincrement())
-  name          String
-  country       String
-  device        String
-  os            String
-  browser       String
-  goal          String
-  source        String
+  id             Int      @id @default(autoincrement())
+  name           String
+  country        String
+  device         String
+  os             String
+  browser        String
+  goal           String
+  source         String
   timeToComplete String
-  completedAt   DateTime
-  avatarSeed    String   // for Open Peeps
+  completedAt    DateTime
+  avatarSeed     String // for Open Peeps
 }
 
 model VisitorFilter {
   id        Int      @id @default(autoincrement())
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  name      String   // Name of the filter (e.g., "My Custom Filter")
-  filters   Json     // Store filter preferences as JSON
+  name      String // Name of the filter (e.g., "My Custom Filter")
+  filters   Json // Store filter preferences as JSON
   isDefault Boolean  @default(false) // Whether this is the default filter
+}
+
+model AnalyticsInfo {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  domain    String   @unique // e.g., "nextjscourse.dev"
+  name      String // Name of the analytics instance
+  isActive  Boolean  @default(true)
 }
