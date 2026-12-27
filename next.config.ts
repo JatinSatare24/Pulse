@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV !== "development",
   },
+  cacheComponents: true,
+  partialPrefetching: true,
   experimental: {
     staleTimes: {
       dynamic: 30,
